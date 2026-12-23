@@ -22,6 +22,10 @@ offers their heroes (Duelist, Abomination).
 5,273 shaders (vertex 2,568, pixel 2,572, compute 133) from the update's Unity bundles and `globalgamemanagers` (`shader_split.py`,
 no `[RED]` line); the pack's 5,666 SPIR-V modules all pass `spirv-val`.
 
+`shader_files.tsv` lists the 11 RomFS files that hold them (of 1,043), so a phone's Prepare scans only those (targeted split). On a PC
+(2026-12-23): the full split 8.4 s, the targeted one 3.7 s, with the four add-ons too; its `shader_map.tsv`, `shader_facts.tsv`,
+`shader_pairs.tsv` and `pso_pairs.tsv` are the full split's byte for byte.
+
 ## Memory and frame rate
 
 - **Memory:** the alias region is mapped up to 3.26 GB at most in 4 minutes of play (`[mem] alias region mapped up to`), under the

@@ -1,0 +1,35 @@
+# Game profile of METAL GEAR SOLID: Peace Walker - Master Collection Version (program 1 of its application 0100C6F01C4F8000). Started from the draft scripts/build_ipa_from_nsp.py writes: see README.md
+# 0100C6F01C4F8001, SDK 19
+
+# ---- Identity ----
+title_id	0100C6F01C4F8001
+program_id	0100C6F01C4F8001
+
+# ---- App ----
+name	METAL GEAR SOLID: Peace Walker
+ipa	MetalGearSolidPeaceWalker.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v196608	1.3.1	main=623d6c46537ca39a793da5939c3a4a32	subsdk0=bda3d43bac6b09f2d7ea324437c728a3	sdk=df7a3960c74c3a4803f826c587153252
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	JPN/disc0_rel/SLOT.DAT
+zip_store	.dat:.mp4:.pdt:.txp:.xpr
+
+# ---- Memory ----
+# main sets a heap of at most the pool − 64 MB − 625 MB of bss (counted as used memory): a 2816 MB heap region
+mem_reserve	0xe0000000
+mem_alias	0x10000000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/SHADER/=game
+shader_note	METAL GEAR SOLID: Peace Walker shaders

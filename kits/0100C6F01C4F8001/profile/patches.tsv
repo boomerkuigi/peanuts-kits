@@ -1,0 +1,15 @@
+format	1
+# METAL GEAR SOLID: Peace Walker 1.3.1 (v196608), main 623d6c46537ca39a793da5939c3a4a32.
+# The frame start (main+0x8c5b0, draw thread, core 0) signals RenderThread (core 2) at main+0x8c5d0 and only sets the frame's MSAA resolve target at its end (main+0x8c73c).
+# RenderThread runs the last frame's list meanwhile and clears that target after it. With a short list (loading screens) it reaches the full-screen effect (main+0x88434) first
+# and resolves into a null target: SIGSEGV at main+0xf28c, address 0x20. The signal moves to the end of the function; x23 is this+0x180 there, the event is at this+0x470.
+# From reading the code and seven crash logs. Not run on a device yet.
+cut	623d6c46537ca39a793da5939c3a4a32	0x8c5d0	217b2594	1f2003d5	frame start: the early SignalEvent for RenderThread -> nop (sent at the end instead)
+step_site	623d6c46537ca39a793da5939c3a4a32	0x8c740	f44f43a9
+step_label	623d6c46537ca39a793da5939c3a4a32	late_signal
+step_word	623d6c46537ca39a793da5939c3a4a32	910bc2e0	add x0, x23, #0x2f0 (this+0x470, the RenderThread event)
+step_bl	623d6c46537ca39a793da5939c3a4a32	0x9eb254	SignalEvent, now after the resolve target is set
+step_word	623d6c46537ca39a793da5939c3a4a32	a9434ff4	ldp x20, x19, [sp, #0x30] (the original instruction)
+step_b	623d6c46537ca39a793da5939c3a4a32	0x8c744	return to the epilogue
+step_put	623d6c46537ca39a793da5939c3a4a32	0x8c740	b:late_signal	frame start: signal RenderThread after the resolve target is set
+binding	what=frame start: RenderThread is signalled after the resolve target is set	now=build	goal=build	purpose=race	why=the game signals its render thread before it sets the MSAA resolve target that thread reads on another core; a short command list reads it first and crashes at main+0xf28c

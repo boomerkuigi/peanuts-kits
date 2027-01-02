@@ -17,7 +17,7 @@ tested_on = "2026-12-15"
 notes = "From README.md: Walking tests at 30 to 60 fps behave correctly; how far the game got is not said. (GPU by the device.)"
 
 [[device_reports]]
-device = "OnePlus CPH2723"
+device = "OnePlus 13s (CPH2723)"
 gpu = "Adreno 830"
 driver = "Turnip Gen8 patched V41"
 game_version = "1.1.5"
@@ -26,5 +26,6 @@ app_version = "0.2.3"
 status = "playable"
 minutes = 10
 tested_on = "2027-01-02"
+log = "https://github.com/user-attachments/files/37109033/0100BA4026E94000-20270102-150613.log"
 by = "boomerkuigi"
 notes = "The player says it plays fine. From the log: an existing save, about 17 minutes on screen in all, no crash, 59 fps on average. Minutes: at least 10 of play, not timed exactly."
